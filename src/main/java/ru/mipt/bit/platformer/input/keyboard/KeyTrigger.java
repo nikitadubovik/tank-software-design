@@ -3,7 +3,6 @@ package ru.mipt.bit.platformer.input.keyboard;
 import ru.mipt.bit.platformer.input.Trigger;
 
 public class KeyTrigger implements Trigger {
-
     private final KeyboardState keyboard;
     private final int[] keycodes;
 
@@ -14,7 +13,6 @@ public class KeyTrigger implements Trigger {
         this.keyboard = keyboard;
         this.keycodes = keycodes.clone();
     }
-
     @Override
     public boolean isActive() {
         for (int keycode : keycodes) {

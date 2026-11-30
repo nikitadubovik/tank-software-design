@@ -13,7 +13,6 @@ public class RandomLevelGenerator implements LevelGenerator {
     private final int height;
     private final int treeCount;
     private final Random random;
-
     public RandomLevelGenerator(int width, int height, int treeCount, Random random) {
         if (width <= 0 || height <= 0) {
             throw new IllegalArgumentException("Размеры поля должны быть положительными: " + width + "x" + height);
@@ -26,7 +25,6 @@ public class RandomLevelGenerator implements LevelGenerator {
         this.treeCount = treeCount;
         this.random = random;
     }
-
     @Override
     public LevelLayout generate() {
         List<GridPosition> cells = allCells();
@@ -35,7 +33,6 @@ public class RandomLevelGenerator implements LevelGenerator {
         List<GridPosition> trees = cells.subList(1, 1 + treeCount);
         return new LevelLayout(width, height, playerStart, trees);
     }
-
     private List<GridPosition> allCells() {
         List<GridPosition> cells = new ArrayList<>(width * height);
         for (int x = 0; x < width; x++) {

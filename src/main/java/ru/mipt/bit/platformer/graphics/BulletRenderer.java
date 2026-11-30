@@ -9,7 +9,6 @@ import static ru.mipt.bit.platformer.util.GdxGameUtils.createBoundingRectangle;
 import static ru.mipt.bit.platformer.util.GdxGameUtils.drawTextureRegionUnscaled;
 
 public class BulletRenderer implements Renderable {
-
     private final Bullet bullet;
     private final TileGrid grid;
     private final TextureRegion graphics;
@@ -21,10 +20,15 @@ public class BulletRenderer implements Renderable {
         this.graphics = graphics;
         this.rectangle = createBoundingRectangle(graphics);
     }
-
     @Override
     public void render(Batch batch) {
-        grid.placeBetweenTileCenters(rectangle, bullet.getPosition(), bullet.getDestination(), bullet.getMovementProgress());
+        grid.placeAtTileCenter(rectangle, bullet.getPosition());
+        float x = rectangle.x;
+        float y = rectangle.y;
+        grid.placeAtTileCenter(rectangle, bullet.getDestination());
+        float progress = bullet.getMovementProgress();
+        rectangle.x = x + (rectangle.x - x) * progress;
+        rectangle.y = y + (rectangle.y - y) * progress;
         drawTextureRegionUnscaled(batch, graphics, rectangle, bullet.getDirection().getAngle());
     }
 }

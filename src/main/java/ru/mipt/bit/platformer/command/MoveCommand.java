@@ -9,7 +9,6 @@ public class MoveCommand implements Command {
     private final Tank tank;
     private final Direction direction;
     private final ObstacleMap obstacles;
-
     public MoveCommand(Tank tank, Direction direction, ObstacleMap obstacles) {
         this.tank = tank;
         this.direction = direction;

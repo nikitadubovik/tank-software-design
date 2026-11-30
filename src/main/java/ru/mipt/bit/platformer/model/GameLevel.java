@@ -8,12 +8,12 @@ import java.util.Optional;
 import java.util.Set;
 
 public class GameLevel implements ObstacleMap {
-
     private final int width;
     private final int height;
     private final FieldBounds bounds;
     private final Set<GameObject> objects = new LinkedHashSet<>();
     private final List<LevelListener> listeners = new ArrayList<>();
+    private final ProjectileSimulation projectiles = new ProjectileSimulation(this);
 
     public GameLevel(int width, int height) {
         this.width = width;
@@ -21,17 +21,10 @@ public class GameLevel implements ObstacleMap {
         this.bounds = new FieldBounds(width, height);
     }
 
-    public int getWidth() {
-        return width;
-    }
+    public int getWidth() { return width; }
+    public int getHeight() { return height; }
 
-    public int getHeight() {
-        return height;
-    }
-
-    public void addListener(LevelListener listener) {
-        listeners.add(listener);
-    }
+    public void addListener(LevelListener listener) { listeners.add(listener); }
 
     public void add(GameObject object) {
         if (objects.add(object)) {
@@ -49,17 +42,13 @@ public class GameLevel implements ObstacleMap {
         }
     }
 
-    public boolean contains(GameObject object) {
-        return objects.contains(object);
-    }
+    public boolean contains(GameObject object) { return objects.contains(object); }
 
     public List<GameObject> getObjects() {
         return Collections.unmodifiableList(new ArrayList<>(objects));
     }
 
-    public boolean isInside(GridPosition cell) {
-        return !bounds.occupies(cell);
-    }
+    public boolean isInside(GridPosition cell) { return !bounds.occupies(cell); }
 
     public Optional<GameObject> objectAt(GridPosition cell, GameObject except) {
         for (GameObject object : objects) {
@@ -75,11 +64,19 @@ public class GameLevel implements ObstacleMap {
         return isInside(cell) && !objectAt(cell, null).isPresent();
     }
 
-    public void tick(float deltaTime) {
-        for (GameObject object : new ArrayList<>(objects)) {
-            if (objects.contains(object)) {
-                object.live(deltaTime);
-            }
+    boolean resolveProjectileContact(Bullet bullet) {
+        if (!contains(bullet)) {
+            return false;
         }
+        projectiles.resolveContacts();
+        return !contains(bullet);
+    }
+
+    void advanceProjectiles(float deltaTime) {
+        projectiles.advance(deltaTime, false);
+    }
+
+    public void tick(float deltaTime) {
+        projectiles.advance(deltaTime, true);
     }
 }

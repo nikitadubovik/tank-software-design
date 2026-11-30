@@ -1,20 +1,17 @@
 package ru.mipt.bit.platformer.level;
 
 import ru.mipt.bit.platformer.model.GridPosition;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public final class LevelParser {
-
     private static final char EMPTY = '_';
     private static final char TREE = 'T';
     private static final char PLAYER = 'X';
-    private static final char BYTE_ORDER_MARK = '﻿';
+    private static final char BYTE_ORDER_MARK = '\uFEFF';
 
     private LevelParser() {
     }
-
     public static LevelLayout parse(List<String> rawLines) {
         List<String> lines = withoutTrailingBlankLines(rawLines);
         if (lines.isEmpty()) {
@@ -25,7 +22,6 @@ public final class LevelParser {
 
         GridPosition playerStart = null;
         List<GridPosition> trees = new ArrayList<>();
-
         for (int row = 0; row < height; row++) {
             String line = lines.get(row);
             if (line.length() != width) {
@@ -49,13 +45,11 @@ public final class LevelParser {
                 }
             }
         }
-
         if (playerStart == null) {
             throw new IllegalArgumentException("Не указана начальная позиция игрока '" + PLAYER + "'");
         }
         return new LevelLayout(width, height, playerStart, trees);
     }
-
     private static List<String> withoutTrailingBlankLines(List<String> rawLines) {
         List<String> lines = new ArrayList<>(rawLines);
         if (!lines.isEmpty() && !lines.get(0).isEmpty() && lines.get(0).charAt(0) == BYTE_ORDER_MARK) {

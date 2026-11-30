@@ -10,11 +10,9 @@ import java.util.Random;
 import java.util.Set;
 
 public class RandomEnemyTanksGenerator implements LevelGenerator {
-
     private final LevelGenerator source;
     private final int enemyCount;
     private final Random random;
-
     public RandomEnemyTanksGenerator(LevelGenerator source, int enemyCount, Random random) {
         if (enemyCount < 0) {
             throw new IllegalArgumentException("Число танков не может быть отрицательным: " + enemyCount);
@@ -23,7 +21,6 @@ public class RandomEnemyTanksGenerator implements LevelGenerator {
         this.enemyCount = enemyCount;
         this.random = random;
     }
-
     @Override
     public LevelLayout generate() {
         LevelLayout layout = source.generate();
@@ -34,12 +31,10 @@ public class RandomEnemyTanksGenerator implements LevelGenerator {
         enemies.addAll(freeCells.subList(0, Math.min(enemyCount, freeCells.size())));
         return layout.withEnemyTanks(enemies);
     }
-
     private static List<GridPosition> freeCells(LevelLayout layout) {
         Set<GridPosition> occupied = new HashSet<>(layout.getTreePositions());
         occupied.addAll(layout.getEnemyTankPositions());
         occupied.add(layout.getPlayerStart());
-
         List<GridPosition> free = new ArrayList<>();
         for (int x = 0; x < layout.getWidth(); x++) {
             for (int y = 0; y < layout.getHeight(); y++) {

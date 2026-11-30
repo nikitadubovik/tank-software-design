@@ -10,7 +10,6 @@ import static ru.mipt.bit.platformer.util.GdxGameUtils.createBoundingRectangle;
 import static ru.mipt.bit.platformer.util.GdxGameUtils.drawTextureRegionUnscaled;
 
 public class TankRenderer implements BoundedRenderable {
-
     private final Tank tank;
     private final TileGrid grid;
     private final TextureRegion graphics;
@@ -26,15 +25,17 @@ public class TankRenderer implements BoundedRenderable {
     }
 
     @Override
-    public Rectangle getBounds() {
-        return rectangle;
-    }
+    public Rectangle getBounds() { return rectangle; }
 
     @Override
     public void render(Batch batch) {
         grid.placeBetweenTileCenters(rectangle, tank.getPosition(), tank.getDestination(), tank.getMovementProgress());
-        batch.setColor(tint);
-        drawTextureRegionUnscaled(batch, graphics, rectangle, tank.getDirection().getAngle());
-        batch.setColor(Color.WHITE);
+        float previousColor = batch.getPackedColor();
+        try {
+            batch.setColor(tint);
+            drawTextureRegionUnscaled(batch, graphics, rectangle, tank.getDirection().getAngle());
+        } finally {
+            batch.setPackedColor(previousColor);
+        }
     }
 }

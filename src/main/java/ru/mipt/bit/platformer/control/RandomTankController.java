@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Random;
 
 public class RandomTankController implements Controller {
-
     private static final Direction[] DIRECTIONS = Direction.values();
 
     private final Tank tank;
@@ -24,7 +23,6 @@ public class RandomTankController implements Controller {
         this.level = level;
         this.random = random;
     }
-
     @Override
     public List<Command> nextCommands() {
         if (tank.isMoving()) {

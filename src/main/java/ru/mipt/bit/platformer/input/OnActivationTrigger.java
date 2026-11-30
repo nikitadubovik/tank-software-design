@@ -1,13 +1,10 @@
 package ru.mipt.bit.platformer.input;
 
 public class OnActivationTrigger implements Trigger {
-
     private final Trigger trigger;
     private boolean wasActive;
 
-    public OnActivationTrigger(Trigger trigger) {
-        this.trigger = trigger;
-    }
+    public OnActivationTrigger(Trigger trigger) { this.trigger = trigger; }
 
     @Override
     public boolean isActive() {
